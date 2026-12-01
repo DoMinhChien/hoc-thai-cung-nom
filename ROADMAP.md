@@ -29,7 +29,10 @@
 
 > **🔵 M12.10 — Shadowing đoạn** (mở 2026-11-24, phản hồi CAT, plan 0.18): spec **`docs/design/screens/SCR-11-shadowing.md`** (owner duyệt 2026-11-24). Cùng cờ `VITE_ENABLE_SPEAKING` (tắt trên production — CAT). **Bước A** thử khả thi `/dev/shadowing` → owner thử iPhone → **bước B** làm thật. Bắt đầu sau khi PR M12.9 đã mở (làm trên nhánh tách từ `m12.9-speaking` nếu M12.9 chưa merge). Xong mỗi bước: báo owner + link preview.
 
+> **🔵 M14 — V2: làm lại y hệt bản của học viên** (mở 2026-11-29, owner chọn phương án B, plan 0.19): nguồn sự thật **`sources/ban-hoc-vien/index.html`** (gitignored) + spec **`docs/design/V2-ban-hoc-vien.md`**. App mới `apps/web2`, V1 vẫn là production CAT. Mỗi đợt xong: báo owner + link preview; owner duyệt rồi mới merge (UI lớn — không tự merge, trừ PR chỉ docs/test).
+
 > **⏳ Việc chờ owner (cập nhật 2026-11-23)** — agent không tự làm, tick khi xong:
+> - [ ] **V2 (M14) — việc của owner:** (1) tải file nghe/video "chuyên sâu 2" của cô (link Drive trong dữ liệu `LISTEN`) vào `sources/ban-hoc-vien/media/` + **xin cô đồng ý** dùng; (2) xin học viên file rùa linh vật + 6 video truyện (hoặc cho phép bỏ); (3) quyết có commit `content-v2/` khi repo đang public không; (4) trước M14.8: quyết AI / đồng bộ / quyền theo khóa.
 > - [ ] **Repo đang public (2026-11-23):** owner chuyển public để GitHub Actions chạy miễn phí (repo private hết phút / lỗi thanh toán), cần cho xong M12.8. Repo có nội dung trích từ giáo trình Plern-Pin (1.563 từ, 748 câu, ghi số trang) → **quyết định sau M12:** giữ public, chuyển lại private (Actions tính phút; bản đã clone / fork không thu hồi được), hoặc tách nội dung ra nơi khác.
 > - [x] **PR M12.8 #42 — T12.8.6:** owner thử preview và duyệt (2026-11-23) → merge.
 > - [x] **PR M12.7 #38 — T12.7.7:** owner thử UI mobile trên **iPhone thật** ✅ (2026-11-22) → cho merge. **iPad:** theo dõi thêm trong CAT (báo agent nếu lỗi).
@@ -700,11 +703,26 @@ Cùng cờ **`VITE_ENABLE_SPEAKING`** với M12.9 (tắt trên production — gi
 - [x] T12.10.1 Spec `docs/design/screens/SCR-11-shadowing.md` (Claude Desktop) — owner duyệt 2026-11-24.
 - [ ] **Bước A** — T12.10.2 Trang thử `/dev/shadowing` (spec §5): phát từng cụm bằng giọng máy + tô sáng, tốc độ, lặp cụm, khoảng dừng; bậc 5 vừa phát vừa ghi âm (echoCancellation bật / tắt), nghe lại xen kẽ; log thời gian cụm / `onboundary` / MIME / giọng mẫu có bị tắt khi micro mở. Báo owner "Shadowing bước A ready" + link preview + cách thử.
 - [ ] T12.10.3 Owner thử iPhone thật (có / không tai nghe, Safari + MH chính) → báo kết quả → agent điền spec §7, chỉnh spec nếu cần (vd. bậc 5 bắt buộc tai nghe). **Bước B chỉ mở sau mục này.**
-- [ ] **Bước B** — T12.10.4 Core `speaking/shadowing.ts`: tách cụm (lượt / `tokens`), chuỗi câu bài học, khoảng dừng, tiến trình 5 bậc + sao, cờ "cần ôn" `origin: 'shadowing'`, lưu tiến độ đoạn (Dexie, vào tệp xuất; bản ghi chỉ trên máy như M12.9). Vitest.
+- [ ] ⏸ *(dừng 2026-11-29 — V2/M14 dùng trò Shadowing của bản học viên)* **Bước B** — T12.10.4 Core `speaking/shadowing.ts`: tách cụm (lượt / `tokens`), chuỗi câu bài học, khoảng dừng, tiến trình 5 bậc + sao, cờ "cần ôn" `origin: 'shadowing'`, lưu tiến độ đoạn (Dexie, vào tệp xuất; bản ghi chỉ trên máy như M12.9). Vitest.
 - [ ] T12.10.5 UI: tab "Shadowing đoạn" ở `/practice/speaking` (bộ chọn Nội dung ôn), `/practice/speaking/shadow/:id` (spec §3–4), nút "Shadowing đoạn này" ở bước Hội thoại; ưu tiên file `audio` nếu có (`playbackRate`), không có → giọng máy theo cụm.
 - [ ] T12.10.6 E2E + axe + baseline (spec §8); cờ tắt → không thay đổi production.
 - [ ] T12.10.7 Owner thử iPhone qua link preview → merge vào `main` (cờ vẫn tắt trên production). Phát hành cùng Luyện nói ở **T12.9.8**.
 - [ ] **Bước C** — T12.10.8 *(owner / giáo viên, ngoài code)*: hỏi GV thu âm 31 hội thoại (ưu tiên Bài 9–12) + đồng ý cho dùng; quy ước file ở spec §6. Có file → agent nhập vào `audio` (PR nội dung, tự merge 8.1).
+
+### M14 — V2: làm lại y hệt bản của học viên 🔵 (mở 2026-11-29; plan 0.19, spec `docs/design/V2-ban-hoc-vien.md`)
+
+Nguồn sự thật: `sources/ban-hoc-vien/index.html` (đọc trực tiếp; spec chỉ là bản đồ). App mới `apps/web2`; **không sửa `apps/web`** (production CAT). Mỗi đợt một nhánh `m14.x-…` base `main`, PR **không tự merge** (owner xem preview), trừ PR chỉ docs/test.
+- [x] T14.0.0 Review + spec bản đồ `docs/design/V2-ban-hoc-vien.md`; lưu mã nguồn vào `sources/ban-hoc-vien/` (Claude Desktop, 2026-11-29).
+- [ ] **M14.0 Khung + dữ liệu:** `apps/web2` (Vite/React/TS, hash router y gốc, PWA, deploy preview); `scripts/v2/extract.ts` rút mọi hằng dữ liệu (§3) → `content-v2/*.json` + schema Zod (owner duyệt commit `content-v2/`); kho tiến độ `S` y gốc + nhập JSON từ bản cũ; âm `CLIP`, giọng đọc (`bsay`, xếp hạng ⭐, panel giọng), theme sáng/tối, tốc độ trò chơi; Playwright mở gốc qua `file://` để so ảnh.
+- [ ] **M14.1 Trang chính + khóa + khung bài học:** `vHome` (ngày Thái, ghi công, 3 khóa, câu động viên, Luyện thêm, Thế giới, Của tôi), onboarding 3 bước, popup động viên, cài đặt, FAB 🔍; `vCourse`; `lessonHead` (tab, 2 thước, bộ lọc từ/câu, danh sách từ, ⭐ từ khó), tiêu chí `knownW`/`knownS`.
+- [ ] **M14.2 Máy trò chơi + nhóm trò từ vựng 1:** `openGame`/HUD/`#gside` đổi trò/pager/intro/kết quả sao/burst/confetti/rung; các trò `VGAMES` (theo `SKC` Nghe/Nói/Đọc/Viết) — đợt 1 ≈ 20 trò cốt lõi (flash, tf, match, link, matchup, picmatch, piclisten, spell, miss, hang, odd, sort, wheel, box, million, whack/balloons, fish, frog, gold, bomb…).
+- [ ] **M14.3 Trò còn lại + Dịch câu + Tổng hợp:** phần còn lại của `VGAMES`; `SGAMES` (order, cloud, pick, rev, stf, sflash, fill, insert, cloze, err/fix, dict, type…); `vMix`/`MIXG`, `vReview`, Kiểm tra bất chợt. Tổng 69 trò như gốc.
+- [ ] **M14.4 Chuyên sâu 2 đặc thù:** Loại từ (`vLtMap` sơ đồ, `vLtPairs` SRS cặp, trò `l*`), ใจ & ขี้ (tranh + mặt nạ `crop`), Tóm tắt `SUMS`, video bài học `VIDS` (cần file — §5).
+- [ ] **M14.5 Luyện nghe:** `vListen` (karaoke theo `t/e/sg`, từ mới, ví dụ), trò `dlg`, `dict`, `shadow`, `bingo`… (cần file audio/video — §5).
+- [ ] **M14.6 Luyện thêm + Của tôi:** cụm từ, 300 từ thông dụng, trái nghĩa/đồng nghĩa, cây từ vựng, tra từ, địa điểm (bản đồ), đố mẹo, Kho từ, Săn câu.
+- [ ] **M14.7 Thế giới tiếng Thái:** sự thật thú vị, hành trình/chặng, phá án, vào bếp/món, yoga, Phật pháp, phiên dịch, tìm lỗi, truyện, tiệm tạp hóa, nuôi gà…
+- [ ] **M14.8 Tính năng cần nền tảng (owner quyết trước):** Hội thoại AI + tra từ AI (backend gọi Claude API — đổi ADR-01), đồng bộ đa máy (Firebase + DB — ADR-03), quyền theo khóa (`vAdmin`). Trước khi quyết: hiển thị "Sắp có".
+- [ ] **M14.9 So khớp + phát hành:** báo cáo ảnh cạnh nhau mọi route (iPhone 15 + desktop), E2E, axe, PWA; owner duyệt → đổi production sang V2 (V1 giữ ở nhánh/tag để quay lại).
 
 ### Sau M12
 Phase 1 xong → Phase 2 (plan mục 10): M12.5 Đăng nhập Facebook (SETUP S6) đầu Phase 2. Không làm trước khi owner mở.
@@ -717,6 +735,7 @@ Phase 1 xong → Phase 2 (plan mục 10): M12.5 Đăng nhập Facebook (SETUP S6
 
 | Ngày | Milestone | Xong | Đang dở | Bị chặn | Nhánh / PR |
 |---|---|---|---|---|---|
+| 2026-11-29 | M14 mở (V2) | Phản hồi CAT: học viên tự làm web bằng Claude đúng mong đợi. Owner chọn **phương án B — làm lại y hệt, dữ liệu y hệt**. Claude Desktop đọc toàn bộ (3.533 dòng, 69 trò, 33 màn), lưu mã nguồn `sources/ban-hoc-vien/index.html`, spec `docs/design/V2-ban-hoc-vien.md`, plan v8.0 §0.19, milestone M14.0–M14.9; M12.10 bước B dừng | M14.0 (agent) | File nghe/video, rùa, quyết commit `content-v2/` (owner) | `docs-m14` |
 | 2026-11-24 | M12.10 mở | Phản hồi CAT: shadowing. Owner duyệt đề xuất: Shadowing đoạn (thang 5 bậc, cụm, tốc độ, lặp cụm), cùng cờ Luyện nói. Plan v7.12 §0.18, spec `SCR-11-shadowing.md`, milestone M12.10 (T12.10.1 ✅); bước A thử iPhone trước bước B; bước C GV thu âm | T12.10.2 (agent) | — | — (docs chưa commit, đang ở nhánh `m12.9-speaking`) |
 | 2026-11-24 | M12.9 | T12.9.2–T12.9.6 xong sau cờ `VITE_ENABLE_SPEAKING` (production tắt, preview PR bật); tự merge #53 (docs M12.9) — hủy lượt deploy production (CAT) | T12.9.7 owner thử iPhone qua preview | — | `m12.9-speaking` → PR (không tự merge) |
 | 2026-11-24 | M12.9 (CAT) | Owner: đang CAT → M12.9 là bản phát triển: cờ `VITE_ENABLE_SPEAKING` tắt trên production, bật ở preview / dev; thêm T12.9.8 phát hành; agent báo owner khi ready | — | — | — (docs chưa commit) |

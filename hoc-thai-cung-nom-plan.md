@@ -4,7 +4,7 @@
 >
 > **Bộ tài liệu:** `AGENTS.md` (điểm vào cho agent) · `ROADMAP.md` (trạng thái milestone, task chi tiết) · `SETUP-OWNER.md` (việc owner làm tay) · file này (spec đầy đủ).
 >
-> **Trạng thái:** Draft **v7.12** (2026-11-24: shadowing đoạn, xem 0.18) · v7.11 (2026-11-24: luyện nói Mức 1 + 2, xem 0.17) · v7.10 (2026-11-22: trò chơi chọn nội dung để ôn, xem 0.16) · v7.9 (2026-11-22: responsive iPhone & iPad, xem 0.15) · v7.7 (2026-11-20: thêm 4 trò chơi + UI tham khảo Wordwall, xem 0.14) · v7.6 (2026-11-20: phản hồi người học, xem 0.13) · v7.5 (2026-11-19: nội dung thật từ giáo viên, xem 0.12) · v7.4 (2026-11-18: font Thái → Sarabun) · v7.2 (2026-11-18: **ưu tiên Trò chơi trước Bài tập**, xem 0.6) · v7.1 (2026-11-17: đã nhận PDF mẫu, xem 0.11) — **đổi phạm vi theo phản hồi khách hàng: xem mục 0 trước tiên.** Trước đó (v6.5): ADR-01 & ADR-02 **đã duyệt** (Firebase Auth, Phase 1 không database). Còn chờ: PDF mẫu (Q#1), ADR-03 chọn database ở đầu Phase 2
+> **Trạng thái:** Draft **v8.0** (2026-11-29: V2 làm lại y hệt bản học viên, xem 0.19) · v7.12 (2026-11-24: shadowing đoạn, xem 0.18) · v7.11 (2026-11-24: luyện nói Mức 1 + 2, xem 0.17) · v7.10 (2026-11-22: trò chơi chọn nội dung để ôn, xem 0.16) · v7.9 (2026-11-22: responsive iPhone & iPad, xem 0.15) · v7.7 (2026-11-20: thêm 4 trò chơi + UI tham khảo Wordwall, xem 0.14) · v7.6 (2026-11-20: phản hồi người học, xem 0.13) · v7.5 (2026-11-19: nội dung thật từ giáo viên, xem 0.12) · v7.4 (2026-11-18: font Thái → Sarabun) · v7.2 (2026-11-18: **ưu tiên Trò chơi trước Bài tập**, xem 0.6) · v7.1 (2026-11-17: đã nhận PDF mẫu, xem 0.11) — **đổi phạm vi theo phản hồi khách hàng: xem mục 0 trước tiên.** Trước đó (v6.5): ADR-01 & ADR-02 **đã duyệt** (Firebase Auth, Phase 1 không database). Còn chờ: PDF mẫu (Q#1), ADR-03 chọn database ở đầu Phase 2
 > **Owner:** John Do
 > **Cập nhật:** 2026-11-16
 
@@ -235,6 +235,14 @@ Người học dùng bản Bài học / Bài tập / Trò chơi và góp ý: (1)
 - **Rủi ro iOS:** phát giọng máy khi micro đang mở (loa thoại / bị tắt), sự kiện `onboundary` không ổn định → giọng máy **phát từng cụm**. Làm **bước A thử khả thi** (trang `/dev/shadowing`, owner thử iPhone) trước **bước B làm thật**.
 - **Bước C (ngoài code):** giáo viên thu âm hội thoại (ưu tiên Bài 9–12) → cột `audio`; app ưu tiên giọng người, không có thì giọng máy.
 - Spec: `docs/design/screens/SCR-11-shadowing.md`. Milestone **M12.10**.
+
+### 0.19 V2 — làm lại y hệt bản của học viên (2026-11-29, v8.0)
+
+**Phản hồi lớn (CAT):** một học viên tự dùng Claude làm web "Ôn tiếng Thái – Chuyên sâu 1 và 2" đúng mong đợi của người học (tổ chức theo khóa, bài học có tab theo kỹ năng, ~69 trò kiểu Wordwall, Luyện nghe audio thật của cô, cụm từ, Thế giới tiếng Thái, Hội thoại AI…). Claude Desktop review + đề xuất 3 hướng; **owner chọn B: làm lại y hệt**, **dữ liệu cũng y hệt bản học viên** (bỏ nội dung TC.3/TC.4 cho V2), Claude Desktop viết spec.
+- App mới `apps/web2`, nguồn sự thật = `sources/ban-hoc-vien/index.html` (gitignored); spec bản đồ: `docs/design/V2-ban-hoc-vien.md`.
+- V1 (`apps/web`) vẫn là production CAT tới khi owner chốt phát hành V2. M12.10 bước B (Shadowing) **dừng** — V2 có sẵn trò Shadowing của bản học viên.
+- Tính năng gốc chạy nhờ claude.ai (giọng Claude, đồng bộ, AI, quyền theo khóa) → thay bằng Web Speech / lưu trên máy; phần cần backend (AI, đồng bộ, quyền) để owner quyết ở M14.8.
+- Milestone **M14.0 → M14.9**.
 
 ### 0.10 Milestone Phase 1 sau thay đổi
 Xem mục 10 (đã cập nhật) và `ROADMAP.md`.
@@ -1174,6 +1182,7 @@ Mỗi milestone kết thúc khi đạt Definition of Done trong `AGENTS.md`. **T
 ---
 
 ## 12. Changelog
+- **v8.0 (2026-11-29):** Phản hồi CAT — **V2 làm lại y hệt bản của học viên** (mục 0.19, phương án B, dữ liệu y hệt); app `apps/web2`; spec `docs/design/V2-ban-hoc-vien.md`; milestone M14; dừng M12.10 bước B.
 - **v7.12 (2026-11-24):** Phản hồi CAT — **Shadowing đoạn** (mục 0.18): thang 5 bậc trên hội thoại / chuỗi câu, cùng cờ Luyện nói; bước A thử khả thi iPhone → bước B; GV thu âm (bước C); spec SCR-11; milestone M12.10.
 - **v7.11 (2026-11-24):** Phản hồi CAT — **Luyện nói Mức 1 + 2** (mục 0.17): ghi âm / nghe lại / tự đánh giá + nhận dạng giọng nói của trình duyệt; Mức 3 Azure chấm điểm để sau CAT; spec SCR-10; milestone M12.9.
 - **v7.10 (2026-11-22):** Phản hồi CAT — **Trò chơi: chọn nội dung để ôn** (mục 0.16, sửa F-10): ôn nhanh / nhiều bài / bài học, chỉ mục đã học, bỏ fallback lặng lẽ; spec SCR-08 v3; milestone M12.8.
