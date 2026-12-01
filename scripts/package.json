@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "content:check": "tsx content-check.ts",
-    "content:build": "tsx content-build.ts"
+    "content:build": "tsx content-build.ts",
+    "v2:extract": "tsx v2/extract.ts"
   },
   "dependencies": {
     "@nom/core": "workspace:*",
