@@ -1,0 +1,20 @@
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '@fontsource/sarabun/400.css';
+import '@fontsource/sarabun/500.css';
+import '@fontsource/sarabun/600.css';
+import '@fontsource/sarabun/700.css';
+import './styles/goc.css';
+import './styles/v2.css';
+import { initRouter, route } from './router';
+import { initSound } from './lib/sound';
+import { initSpeech } from './lib/speech';
+import { settingsHooks } from './views/settings';
+
+settingsHooks.route = route;
+initSound();
+initSpeech();
+initRouter();

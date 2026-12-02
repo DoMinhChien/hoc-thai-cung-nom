@@ -8,3 +8,6 @@ docs
 packages/core/json-schema
 # Dữ liệu owner soạn — định dạng do content:check kiểm tra (giữ mỗi mục 1 dòng).
 content/
+# M14 V2: dữ liệu rút + CSS chép nguyên văn từ bản học viên.
+content-v2/
+apps/web2/src/styles/goc.css

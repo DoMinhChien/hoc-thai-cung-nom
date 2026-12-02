@@ -16,7 +16,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "content:check": "pnpm --filter @nom/scripts content:check",
-    "content:build": "pnpm --filter @nom/scripts content:build"
+    "content:build": "pnpm --filter @nom/scripts content:build",
+    "v2:extract": "pnpm --filter @nom/scripts v2:extract"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

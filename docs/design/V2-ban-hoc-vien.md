@@ -11,7 +11,7 @@
 
 ## 1. Kiến trúc V2
 
-- App mới **`apps/web2`** (Vite + React + TypeScript strict, pnpm workspace) — **không sửa đè `apps/web`**: production CAT vẫn chạy V1 tới khi owner chốt phát hành (M14.9). CI build + preview cả 2; production đổi sang V2 bằng 1 cấu hình khi owner duyệt.
+- App mới **`apps/web2`** (Vite + TypeScript strict, không React — ADR-05; pnpm workspace) — **không sửa đè `apps/web`**: production CAT vẫn chạy V1 tới khi owner chốt phát hành (M14.9). CI build + preview cả 2; production đổi sang V2 bằng 1 cấu hình khi owner duyệt.
 - Có thể port cấu trúc 1 file sang các module (router theo `location.hash` y như gốc: `#home`, `#chuyen-sau-1`, `#b1-dich`, …) — **giữ nguyên URL hash** để hành vi giống hệt.
 - Dữ liệu: script `scripts/v2/extract.ts` đọc `sources/ban-hoc-vien/index.html`, rút các hằng dữ liệu (§3) ra `content-v2/*.json` + kiểm tra schema (Zod). **Owner duyệt việc commit `content-v2/`** (repo đang public — cùng mức với `content/` hiện tại).
 - Lưu tiến độ: cấu trúc `S` y như gốc (`{w,s,best,at,…}`, `knownW`/`knownS`, SRS loại từ `S.clr`…) — lưu IndexedDB/localStorage trên máy; nút **Nhập dữ liệu từ bản cũ** đọc JSON key `thai-a2-jai-khi-v1` (người học chuyển từ bản claude.ai sang).

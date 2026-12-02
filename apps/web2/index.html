@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F3F6F1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ôn tiếng Thái" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>Ôn tiếng Thái – Chuyên sâu 1 và 2</title>
+  </head>
+  <body>
+    <!-- Khung trang y bản học viên (spec V2 §2). -->
+    <div class="wrap"><div id="view"></div></div>
+    <a id="fab" href="#tra-tu" aria-label="Tra từ đã học">🔍</a>
+    <div id="game" hidden>
+      <div class="gbar">
+        <button class="x" id="gX" aria-label="Thoát trò chơi">✕</button>
+        <h2 id="gTitle"></h2>
+        <div class="hud" id="hud"></div>
+        <button class="x" id="gSw" type="button" aria-label="Đổi trò chơi" hidden>🔀</button>
+        <button class="x" id="snd" type="button" aria-label="Tắt âm thanh">🔊</button>
+      </div>
+      <div id="stage"></div>
+      <aside id="gside" aria-label="Đổi trò chơi"></aside>
+      <div id="gpager" aria-hidden="true"></div>
+    </div>
+    <canvas id="fx"></canvas>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

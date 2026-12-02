@@ -56,6 +56,8 @@ jobs:
       - run: pnpm --filter @nom/web exec playwright install --with-deps chromium firefox webkit
       # `missing`: baseline Linux chưa có thì ghi mới (upload bên dưới để owner xem rồi commit).
       - run: pnpm test:e2e --update-snapshots=missing
+      # M14 V2 (`apps/web2`): Chrome desktop + iPhone 15. Không có content-v2/ (chưa commit) → khung.
+      - run: pnpm --filter @nom/web2 test:e2e
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -76,6 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+      V2_PREVIEW: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'm14') }}
     steps:
       - if: env.SWA_TOKEN == ''
         run: echo "::warning::Chưa có secret AZURE_STATIC_WEB_APPS_API_TOKEN (SETUP-OWNER S2/S7) — bỏ qua deploy."
@@ -90,7 +93,11 @@ jobs:
           cache: pnpm
       - if: env.SWA_TOKEN != ''
         run: pnpm install --frozen-lockfile
-      - if: env.SWA_TOKEN != ''
+      # M14 (V2, plan 0.19): PR từ nhánh `m14*` → preview là V2 (`apps/web2`) để owner xem;
+      # mọi PR khác + production vẫn là V1. Production chỉ đổi sang V2 ở M14.9 khi owner duyệt.
+      - if: env.SWA_TOKEN != '' && env.V2_PREVIEW == 'true'
+        run: pnpm --filter @nom/web2 build
+      - if: env.SWA_TOKEN != '' && env.V2_PREVIEW != 'true'
         run: pnpm build
         env:
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
@@ -109,7 +116,7 @@ jobs:
           azure_static_web_apps_api_token: ${{ env.SWA_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
-          app_location: apps/web/dist
+          app_location: ${{ env.V2_PREVIEW == 'true' && 'apps/web2/dist' || 'apps/web/dist' }}
           skip_app_build: true
 
   close-preview:

@@ -20,3 +20,9 @@ staging/
 
 # Sinh bởi pnpm content:build (T3.4).
 apps/web/public/content/
+
+# M14 V2: dữ liệu rút từ bản học viên (`pnpm v2:extract`) — owner chưa quyết commit (repo public).
+content-v2/
+# M14 V2: ảnh so với bản học viên có thể chứa nội dung giáo trình — chỉ để trên máy.
+docs/v2-parity/*
+!docs/v2-parity/README.md
