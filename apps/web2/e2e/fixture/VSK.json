@@ -1,0 +1,19 @@
+{
+  "store": "listen",
+  "piclisten": "listen",
+  "wsearch": "write",
+  "keys": "write",
+  "listen": "listen",
+  "lspell": "listen",
+  "dict": "listen",
+  "bingo": "listen",
+  "fish": "listen",
+  "wshadow": "speak",
+  "wquick": "speak",
+  "wheel": "speak",
+  "spell": "write",
+  "hang": "write",
+  "lcount": "write",
+  "trace": "write",
+  "miss": "write"
+}

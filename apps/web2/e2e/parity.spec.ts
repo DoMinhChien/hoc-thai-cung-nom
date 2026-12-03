@@ -106,6 +106,27 @@ async function shot(page: Page, sel: string) {
   };
 }
 
+/** Màn theo route (M14.1): trang chính, 2 khóa, khung bài học (tab Từ vựng). */
+const ROUTES = [
+  '#home',
+  '#chuyen-sau-1',
+  '#chuyen-sau-2',
+  '#b1',
+  '#b3',
+  '#c1',
+  '#lt',
+  '#jk',
+  '#cs1-all',
+];
+
+async function go(p: Page, hash: string) {
+  await p.evaluate((x) => {
+    location.hash = x;
+  }, hash);
+  await p.waitForTimeout(400);
+  await p.evaluate(() => document.querySelectorAll('.modal').forEach((m) => m.remove()));
+}
+
 const SCREENS: {
   name: string;
   sel: string;
@@ -134,8 +155,17 @@ const SCREENS: {
     name: 'giong-doc',
     sel: '.modal .gbox',
     goc: async (p) => void (await p.evaluate('voicePanel()')),
-    v2: (p) => p.getByTestId('open-voice').click(),
+    v2: async (p) => {
+      await p.getByTestId('open-settings').click();
+      await p.getByRole('button', { name: /Chọn giọng/ }).click();
+    },
   },
+  ...ROUTES.map((r) => ({
+    name: r.replace(/^#/, '') || 'home',
+    sel: '#view',
+    goc: (p: Page) => go(p, r),
+    v2: (p: Page) => go(p, r),
+  })),
 ];
 
 for (const s of SCREENS) {
@@ -176,7 +206,7 @@ test.afterAll(() => {
     .sort((x, y) => (x.vp + x.screen).localeCompare(y.vp + y.screen));
   const html = `<!doctype html><meta charset="utf-8"><title>V2 ↔ bản học viên</title>
 <style>body{font:14px system-ui;margin:16px}td,th{border:1px solid #ccc;padding:6px;vertical-align:top}img{max-width:420px;display:block}</style>
-<h1>So ảnh V2 ↔ bản học viên (M14.0)</h1><p>${new Date().toLocaleString('vi-VN')} · % khác = điểm ảnh lệch trên vùng chung (ngưỡng 48/765).</p>
+<h1>So ảnh V2 ↔ bản học viên (M14.0–M14.1)</h1><p>${new Date().toLocaleString('vi-VN')} · % khác = điểm ảnh lệch trên vùng chung (ngưỡng 48/765).</p>
 <table><tr><th>Viewport · màn</th><th>Bản học viên</th><th>V2</th><th>Kích thước</th><th>% khác</th></tr>
 ${all.map((r) => `<tr><td>${r.vp}<br><b>${r.screen}</b></td><td><img src="${r.goc}"></td><td><img src="${r.v2}"></td><td>gốc ${r.gocSize}<br>V2 ${r.v2Size}</td><td>${(r.diff * 100).toFixed(2)}%</td></tr>`).join('\n')}
 </table>`;

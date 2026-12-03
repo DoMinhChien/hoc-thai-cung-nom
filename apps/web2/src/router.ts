@@ -4,9 +4,14 @@
  * (như gốc).
  */
 import { D } from './data';
+import { hasVideo, lessonById } from './data/lessons';
 import { $, must } from './lib/dom';
+import { useLesson } from './lib/lesson';
+import { S } from './lib/store';
 import { applySeason } from './lib/theme';
+import { vCourse } from './views/course';
 import { vHome } from './views/home';
+import { vLessonSoon, vTuVung, type Tab } from './views/lesson';
 import { vSoon } from './views/soon';
 
 export type Wave = 'M14.1' | 'M14.3' | 'M14.4' | 'M14.5' | 'M14.6' | 'M14.7' | 'M14.8';
@@ -16,7 +21,6 @@ const FIXED: Record<string, [Wave, string]> = {
   'chuyen-sau-2': ['M14.1', 'Chuyên sâu 2'],
   'luyen-nghe': ['M14.5', 'Luyện nghe'],
   'on-tap': ['M14.3', 'Ôn hôm nay'],
-  'cum-tu': ['M14.6', 'Cụm từ giao tiếp'],
   'thong-dung': ['M14.6', 'Từ thông dụng'],
   'trai-nghia': ['M14.6', 'Trái nghĩa, đồng nghĩa'],
   'gia-dinh-tu': ['M14.6', 'Cây từ vựng'],
@@ -55,6 +59,7 @@ function lessonName(id: string): string | null {
   const extra: Record<string, string> = {
     lt: 'Loại từ',
     jk: 'ใจ & ขี้',
+    'cum-tu': 'Cụm từ giao tiếp',
     'cs1-all': 'Ôn trộn cả Chuyên sâu 1',
     'cs2-all': 'Ôn trộn cả Chuyên sâu 2',
     'nghe-tong-hop': 'Luyện nghe tổng hợp',
@@ -86,12 +91,41 @@ export function resolve(hash: string): { id: string; wave: Wave; title: string }
   return { id, wave: 'M14.1', title: name };
 }
 
+/** Tab bài học đã port sang V2 (đợt sau thêm vào đây). */
+const PORTED_TABS = new Set<string>(['']);
+
 export function route(): void {
   applySeason();
-  const r = resolve(location.hash);
+  const id = (location.hash || '#home').slice(1) || 'home';
   const fab = $('#fab');
-  if (fab) fab.hidden = r?.id === 'tra-tu';
+  if (fab) fab.hidden = id === 'tra-tu';
   const v = must('#view');
+  if (id === 'chuyen-sau-1' || id === 'chuyen-sau-2') {
+    vCourse(v, id === 'chuyen-sau-1' ? 1 : 2);
+    return;
+  }
+  const m = /^(.*?)(-dich|-tom-tat|-mix|-nghe|-video|-cap)?$/.exec(id)!;
+  const les = FIXED[id] ? undefined : lessonById(m[1]!);
+  if (les) {
+    useLesson(les);
+    const tab = (m[2] ?? '') as Tab;
+    // Gốc: lần đầu vào bài có Tóm tắt → chuyển sang Video / Tóm tắt (chỉ khi tab đó đã port).
+    if (!tab && D.SUMS?.[les.id] && !(S.sumSeen as Record<string, unknown> | undefined)?.[les.id]) {
+      const to =
+        hasVideo(les) && !(S.vidSeen as Record<string, unknown> | undefined)?.[les.id]
+          ? '-video'
+          : '-tom-tat';
+      if (PORTED_TABS.has(to)) {
+        location.replace('#' + les.id + to);
+        return;
+      }
+    }
+    if (PORTED_TABS.has(tab)) vTuVung();
+    else vLessonSoon(tab, resolve('#' + id)?.wave ?? 'M14.3');
+    return;
+  }
+  useLesson(null);
+  const r = resolve(location.hash);
   if (!r) vHome(v);
   else vSoon(v, r.title, r.wave);
 }

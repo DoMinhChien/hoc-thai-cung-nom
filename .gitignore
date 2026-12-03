@@ -2,6 +2,7 @@ node_modules/
 dist/
 # Bản build E2E có bật Luyện nói (M12.9).
 dist-speaking/
+dist-e2e/
 *.tsbuildinfo
 .env
 .env.*
