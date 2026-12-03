@@ -41,6 +41,7 @@ export default tseslint.config(
     ignores: [
       '**/dist/**',
       '**/dist-speaking/**',
+      '**/dist-e2e/**',
       '**/node_modules/**',
       '**/playwright-report/**',
       '**/test-results/**',

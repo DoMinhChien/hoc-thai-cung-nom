@@ -1,0 +1,11 @@
+{
+  "cloud": "write",
+  "lgap": "listen",
+  "ltype": "listen",
+  "rev": "listen",
+  "sshadow": "speak",
+  "squick": "speak",
+  "order": "write",
+  "open": "write",
+  "type": "write"
+}
