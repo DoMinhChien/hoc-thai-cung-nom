@@ -3,6 +3,7 @@
  * `#b1-dich`…, spec V2 §2). Màn chưa port hiện "Đang làm lại" kèm đợt M14.x; id lạ → Trang chính
  * (như gốc).
  */
+import { closeGame } from './games/engine';
 import { D } from './data';
 import { hasVideo, lessonById } from './data/lessons';
 import { $, must } from './lib/dom';
@@ -132,13 +133,7 @@ export function route(): void {
 
 export function initRouter(): void {
   addEventListener('hashchange', () => {
-    document.body.classList.remove('in-game');
-    $('.modal')?.remove();
-    try {
-      speechSynthesis.cancel();
-    } catch {
-      /* không có TTS */
-    }
+    closeGame();
     route();
     scrollTo(0, 0);
   });

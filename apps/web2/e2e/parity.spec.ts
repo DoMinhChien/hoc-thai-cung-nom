@@ -127,6 +127,55 @@ async function go(p: Page, hash: string) {
   await p.evaluate(() => document.querySelectorAll('.modal').forEach((m) => m.remove()));
 }
 
+/**
+ * Trò (M14.2): mở bài, gieo cùng `Math.random` (mulberry32) cho cả hai bản ngay trước khi bấm ô
+ * trò → nếu port 1:1, câu hỏi / thứ tự lựa chọn trùng khít. Tắt giọng đọc để không lệch thời gian.
+ */
+const GAMES: [lesson: string, name: string][] = [
+  ['#b3', 'Thẻ ghi nhớ'],
+  ['#b3', 'Đố vui'],
+  ['#b3', 'Nghe và chọn'],
+  ['#b3', 'Nghe chọn cách viết đúng'],
+  ['#b3', 'Lật thẻ tìm cặp'],
+  ['#b3', 'Nối từ'],
+  ['#b3', 'Phân nhóm'],
+  ['#b3', 'Xếp chữ'],
+  ['#b3', 'Nói theo'],
+  ['#b3', 'Hỏi nhanh đáp nhanh'],
+  ['#b3', 'Điền chữ còn thiếu'],
+  ['#b3', 'Nghe chọn hình'],
+  ['#b3', 'Ghép chữ với hình'],
+  ['#b3', 'Nuôi gà con'],
+  ['#b3', 'Đọc số'],
+  ['#b6', 'Đọc giờ'],
+  ['#jk', 'Tranh bí ẩn'],
+];
+
+async function playGame(p: Page, lesson: string, name: string) {
+  await go(p, lesson);
+  await p.evaluate(() => {
+    let a = 20261206;
+    Math.random = () => {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    try {
+      speechSynthesis.speak = () => {};
+    } catch {
+      /* không có TTS */
+    }
+  });
+  await p
+    .locator('.tile')
+    .filter({ has: p.locator('b', { hasText: new RegExp('^' + name + '$') }) })
+    .first()
+    .click();
+  await p.waitForTimeout(250);
+}
+
 const SCREENS: {
   name: string;
   sel: string;
@@ -165,6 +214,21 @@ const SCREENS: {
     sel: '#view',
     goc: (p: Page) => go(p, r),
     v2: (p: Page) => go(p, r),
+  })),
+  ...GAMES.map(([l, n]) => ({
+    name:
+      'tro-' +
+      l.slice(1) +
+      '-' +
+      n
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/đ/gi, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-'),
+    sel: '#game',
+    goc: (p: Page) => playGame(p, l, n),
+    v2: (p: Page) => playGame(p, l, n),
   })),
 ];
 
@@ -206,7 +270,7 @@ test.afterAll(() => {
     .sort((x, y) => (x.vp + x.screen).localeCompare(y.vp + y.screen));
   const html = `<!doctype html><meta charset="utf-8"><title>V2 ↔ bản học viên</title>
 <style>body{font:14px system-ui;margin:16px}td,th{border:1px solid #ccc;padding:6px;vertical-align:top}img{max-width:420px;display:block}</style>
-<h1>So ảnh V2 ↔ bản học viên (M14.0–M14.1)</h1><p>${new Date().toLocaleString('vi-VN')} · % khác = điểm ảnh lệch trên vùng chung (ngưỡng 48/765).</p>
+<h1>So ảnh V2 ↔ bản học viên (M14.0–M14.2)</h1><p>${new Date().toLocaleString('vi-VN')} · % khác = điểm ảnh lệch trên vùng chung (ngưỡng 48/765).</p>
 <table><tr><th>Viewport · màn</th><th>Bản học viên</th><th>V2</th><th>Kích thước</th><th>% khác</th></tr>
 ${all.map((r) => `<tr><td>${r.vp}<br><b>${r.screen}</b></td><td><img src="${r.goc}"></td><td><img src="${r.v2}"></td><td>gốc ${r.gocSize}<br>V2 ${r.v2Size}</td><td>${(r.diff * 100).toFixed(2)}%</td></tr>`).join('\n')}
 </table>`;
