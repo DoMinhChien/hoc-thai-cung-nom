@@ -1,0 +1,131 @@
+{
+  "source": {
+    "file": "apps/web2/e2e/fixture (dữ liệu thử)"
+  },
+  "constants": {
+    "TDAY": {
+      "file": "TDAY.json",
+      "size": 7
+    },
+    "TMON": {
+      "file": "TMON.json",
+      "size": 12
+    },
+    "TDIG": {
+      "file": "TDIG.json",
+      "size": 10
+    },
+    "SKC": {
+      "file": "SKC.json",
+      "size": 4
+    },
+    "VSK": {
+      "file": "VSK.json",
+      "size": 17
+    },
+    "SSK": {
+      "file": "SSK.json",
+      "size": 9
+    },
+    "PAL": {
+      "file": "PAL.json",
+      "size": 6
+    },
+    "MMAP": {
+      "file": "MMAP.json",
+      "size": 10
+    },
+    "DROPV": {
+      "file": "DROPV.json",
+      "size": 27
+    },
+    "SCATS": {
+      "file": "SCATS.json",
+      "size": 4
+    },
+    "ICP": {
+      "file": "ICP.json",
+      "size": 0
+    },
+    "MASC": {
+      "file": "MASC.json",
+      "size": 0
+    },
+    "TURTLE": {
+      "file": "TURTLE.json",
+      "size": 0
+    },
+    "SEASONS": {
+      "file": "SEASONS.json",
+      "size": 0
+    },
+    "SFR": {
+      "file": "SFR.json",
+      "size": 0
+    },
+    "SFSIDE": {
+      "file": "SFSIDE.json",
+      "size": 0
+    },
+    "TETD": {
+      "file": "TETD.json",
+      "size": 0
+    },
+    "MOTD": {
+      "file": "MOTD.json",
+      "size": 1
+    },
+    "CS1": {
+      "file": "CS1.json",
+      "size": 2
+    },
+    "CS2": {
+      "file": "CS2.json",
+      "size": 1
+    },
+    "JK_WORDS": {
+      "file": "JK_WORDS.json",
+      "size": 2
+    },
+    "JK_GROUPS": {
+      "file": "JK_GROUPS.json",
+      "size": 2
+    },
+    "JK_SENTS": {
+      "file": "JK_SENTS.json",
+      "size": 1
+    },
+    "LT": {
+      "file": "LT.json",
+      "size": 3
+    },
+    "PHRD": {
+      "file": "PHRD.json",
+      "size": 3
+    },
+    "LISTEN": {
+      "file": "LISTEN.json",
+      "size": 0
+    },
+    "VIDS": {
+      "file": "VIDS.json",
+      "size": 0
+    },
+    "SUMS": {
+      "file": "SUMS.json",
+      "size": 0
+    },
+    "TIPS": {
+      "file": "TIPS.json",
+      "size": 1
+    },
+    "CLTIPS": {
+      "file": "CLTIPS.json",
+      "size": 1
+    },
+    "CLREP": {
+      "file": "CLREP.json",
+      "size": 6
+    }
+  }
+}

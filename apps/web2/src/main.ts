@@ -12,9 +12,13 @@ import './styles/v2.css';
 import { initRouter, route } from './router';
 import { initSound } from './lib/sound';
 import { initSpeech } from './lib/speech';
+import { nav } from './lib/ui';
+import { onboard } from './views/onboard';
 import { settingsHooks } from './views/settings';
 
 settingsHooks.route = route;
+settingsHooks.onboard = onboard;
+nav.route = route;
 initSound();
 initSpeech();
 initRouter();

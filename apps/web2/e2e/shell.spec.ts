@@ -1,17 +1,23 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { axeSerious } from './axe';
 
 const KEY = 'thai-a2-jai-khi-v1';
 
+/** Đã qua hướng dẫn + đã xem câu động viên hôm nay → không popup che (popup test ở home.spec). */
 test.beforeEach(async ({ page }) => {
   await page.goto('/#home');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate((k) => {
+    localStorage.clear();
+    localStorage.setItem(
+      k,
+      JSON.stringify({ w: {}, s: {}, best: {}, at: 1, onb: 1, motd: new Date().toDateString() }),
+    );
+  }, KEY);
   await page.reload();
 });
 
-test('khung V2: trang chính tạm, FAB, khung #game ẩn', async ({ page }) => {
-  await expect(page.locator('#view h1')).toBeVisible();
-  await expect(page.getByTestId('data-status')).toBeVisible();
+test('khung V2: trang chính, FAB, khung #game ẩn', async ({ page }) => {
+  await expect(page.locator('#view h1')).toHaveText('Ôn tiếng Thái');
   await expect(page.locator('#fab')).toBeVisible();
   await expect(page.locator('#game')).toBeHidden();
 });
@@ -23,7 +29,7 @@ test('router giữ URL hash của gốc, màn chưa làm báo đợt', async ({ 
   await expect(page.locator('#fab')).toBeHidden();
   await page.locator('a.back').click();
   await expect(page).toHaveURL(/#home$/);
-  await expect(page.getByTestId('data-status')).toBeVisible();
+  await expect(page.locator('a.course')).toHaveCount(3);
 });
 
 test('cài đặt: tốc độ + giao diện tối lưu vào S, giữ sau tải lại', async ({ page }) => {
@@ -44,7 +50,8 @@ test('cài đặt: tốc độ + giao diện tối lưu vào S, giữ sau tải 
 });
 
 test('giọng đọc: mở panel, lưu tốc độ', async ({ page }) => {
-  await page.getByTestId('open-voice').click();
+  await page.getByTestId('open-settings').click();
+  await page.getByRole('button', { name: /Chọn giọng/ }).click();
   const panel = page.getByTestId('voice-panel');
   await expect(panel).toBeVisible();
   await panel.getByLabel('Tốc độ', { exact: true }).fill('1.2');
@@ -72,22 +79,8 @@ test('nhập dữ liệu bản cũ (dán JSON khoá gốc)', async ({ page }) =>
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('âm thanh: nút đúng / sai không lỗi, burst hiện', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  await page.getByTestId('sfx-ok').click();
-  await expect(page.locator('.burst.ok')).toBeVisible();
-  await page.getByTestId('sfx-no').click();
-  expect(errors).toEqual([]);
-});
-
 test('axe: không lỗi serious/critical (trang chính, cài đặt)', async ({ page }) => {
-  const check = async () => {
-    const r = await new AxeBuilder({ page }).analyze();
-    return r.violations
-      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-      .map((v) => v.id);
-  };
+  const check = () => axeSerious(page);
   expect(await check()).toEqual([]);
   await page.getByTestId('open-settings').click();
   expect(await check()).toEqual([]);
