@@ -126,6 +126,42 @@
     "CLREP": {
       "file": "CLREP.json",
       "size": 6
+    },
+    "CONF": {
+      "file": "CONF.json",
+      "size": 15
+    },
+    "VOWP": {
+      "file": "VOWP.json",
+      "size": 7
+    },
+    "SWAP1": {
+      "file": "SWAP1.json",
+      "size": 21
+    },
+    "TPICK": {
+      "file": "TPICK.json",
+      "size": 5
+    },
+    "TWRITE": {
+      "file": "TWRITE.json",
+      "size": 3
+    },
+    "PETL": {
+      "file": "PETL.json",
+      "size": 5
+    },
+    "HN": {
+      "file": "HN.json",
+      "size": 12
+    },
+    "TD": {
+      "file": "TD.json",
+      "size": 10
+    },
+    "INT": {
+      "file": "INT.json",
+      "size": 6
     }
   }
 }

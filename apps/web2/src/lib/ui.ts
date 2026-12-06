@@ -95,7 +95,7 @@ export const starsTxt = (n: number): string => '★'.repeat(n) + '☆'.repeat(3 
 /** Khoá điểm cao nhất `S.best`: `<bài>:<trò>`. */
 export const bkey = (id: string): string => (L.LES ? L.LES.id : 'x') + ':' + id;
 
-const skc = (g: GameMeta): string => {
+export const skc = (g: GameMeta): string => {
   const k = D.SSK?.[g.id] || D.VSK?.[g.id] || 'read';
   return D.PAL?.[k] ?? '';
 };
@@ -113,8 +113,7 @@ export function tiles(list: GameMeta[]): HTMLElement {
           class: 'tile',
           style: '--tc:' + skc(g),
           'data-game': g.id,
-          onclick: () =>
-            nav.intro ? nav.intro(g) : toast('Trò chơi đang làm lại cho V2 (đợt M14.2)'),
+          onclick: () => (nav.intro ? nav.intro(g) : toast('Trò chơi đang làm lại cho V2')),
         },
         h('span', { class: 'ic', 'aria-hidden': 'true' }, g.i),
         h('b', {}, g.n),

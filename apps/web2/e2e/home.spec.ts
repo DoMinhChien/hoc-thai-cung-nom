@@ -132,9 +132,10 @@ test('bài học: thước, tab, bộ lọc, ⭐ từ khó, danh sách từ', as
 
   // Trò theo kỹ năng: có nhóm 🎧 Nghe; bấm trò → báo đợt M14.2 (chưa có máy trò chơi).
   await expect(page.locator('h3.cat').first()).toContainText('🎧 Nghe');
-  await page.locator('.tile[data-game="flash"]').click();
-  await expect(page.locator('#toast')).toContainText('M14.2');
   expect(await axe(page)).toEqual([]);
+  // M14.2: bấm ô trò mở trò (chi tiết ở games.spec).
+  await page.locator('.tile[data-game="flash"]').click();
+  await expect(page.locator('#gTitle')).toHaveText('Thẻ ghi nhớ');
 });
 
 test('tab chưa làm giữ đầu bài + báo đợt; Loại từ có nhóm luyện loại từ', async ({ page }) => {
